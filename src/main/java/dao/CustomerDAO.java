@@ -8,7 +8,6 @@ import java.util.List;
 
 public class CustomerDAO {
 
-    // ─── EDU-style methods (by integer accountNo) ───────────────────────────
 
     public boolean addCustomer(Customer c) {
         String sql = "INSERT INTO customers (account_no, account_number, name, age, address, telephone, email) "

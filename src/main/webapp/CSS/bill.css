@@ -1,102 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --forest:       #1a3a2e;
+    --forest-mid:   #2d5a45;
+    --forest-light: #3d7a5e;
+    --cream:        #faf6ee;
+    --cream-mid:    #f0e9d8;
+    --gold:         #c9a84c;
+    --gold-light:   #e2c47a;
+    --text-dark:    #1a1a14;
+    --text-mid:     #3e3d32;
+    --white:        #ffffff;
+    --radius:       14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f7f7;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
     margin: 0;
     padding: 0;
+    min-height: 100vh;
+    background-image:
+            radial-gradient(ellipse at 15% 25%, rgba(45,90,69,0.07) 0%, transparent 55%),
+            radial-gradient(ellipse at 85% 75%, rgba(201,168,76,0.05) 0%, transparent 50%);
 }
 
 h2 {
     margin-top: 30px;
-    color: #333;
+    color: var(--forest);
     text-align: center;
-    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.85rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
 }
 
-.form-box {
-    background: rgba(25, 118, 210, 0.05);
-    padding-top: 16px;
-    padding-bottom: 16px;
-    padding-left: 340px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    width: 2000px;
-    margin: 40px auto 10px auto;
-    display: inline-block;
+h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    margin: 8px auto 0;
+    border-radius: 2px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    max-width: 720px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+li {
+    display: flex;
+    justify-content: center;
     align-items: center;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: nowrap;
 }
 
-label {
-    font-weight: normal;
-    color: #333;
-    margin-right: 6px;
-}
-
-input[type="number"], select {
-    display: inline-block;
-    vertical-align: middle;
-    width: 140px;
-    padding: 10px;
-    border: 1px solid #bbb;
-    border-radius: 8px;
-    font-size: 14px;
-    background: #fff;
-
-}
-
-.button-group {
-    margin-left: auto;
+a {
     display: flex;
-    gap: 8px;
-}
-
-input[type="submit"], input[type="button"] {
-    padding: 10px 16px;
-    border: none;
-    border-radius: 8px;
-    background: #1976d2;
-    color: #fff;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-input[type="submit"]:hover, input[type="button"]:hover {
-    background: #1565c0;
-}
-
-.inline-tables {
-    display: flex;
-    gap: 40px;
     justify-content: center;
-}
-
-.inline-tables > div {
-    background: #fff;
-    padding: 16px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    min-width: 300px;
-}
-
-table {
+    align-items: center;
+    text-decoration: none;
+    color: var(--forest);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    padding: 22px 18px;
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1.5px solid var(--cream-mid);
+    transition: all 0.3s ease;
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
+    height: 90px;
+    box-shadow: 0 2px 8px rgba(26,58,46,0.08);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.01em;
 }
 
-th, td {
-    border: 1px solid #ccc;
-    padding: 8px;
-    text-align: left;
+a::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--forest-light));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    border-radius: 0 0 var(--radius) var(--radius);
 }
 
-th {
-    background: #e3eafc;
+a:hover {
+    background: var(--forest);
+    color: var(--cream);
+    border-color: var(--forest);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(26,58,46,0.25);
 }
-form input[type="number"],
-form select {
-    display: inline-block;
-    vertical-align: middle;
+
+a:hover::before {
+    transform: scaleX(1);
 }

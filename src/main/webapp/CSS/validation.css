@@ -1,27 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap');
+
+:root {
+    --forest-mid:   #2d5a45;
+    --forest-light: #3d7a5e;
+    --cream:        #faf6ee;
+    --danger:       #b94040;
+}
+
 /* validation.css - toast notification */
 .toast {
     visibility: hidden;
-    min-width: 280px;
-    margin-left: -140px;
-    background-color: #4CAF50;
-    color: white;
+    min-width: 300px;
+    margin-left: -150px;
+    background: linear-gradient(135deg, var(--forest-mid), var(--forest-light));
+    color: var(--cream);
     text-align: center;
-    border-radius: 8px;
-    padding: 14px 20px;
+    border-radius: 50px;
+    padding: 14px 28px;
     position: fixed;
     z-index: 9999;
     left: 50%;
     top: 20px;
-    font-size: 15px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     opacity: 0;
     transition: opacity 0.4s ease, top 0.4s ease;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 6px 20px rgba(26,58,46,0.3);
 }
+
 .toast.show {
     visibility: visible;
     opacity: 1;
     top: 40px;
 }
+
 .toast.error {
-    background-color: #e53935;
+    background: linear-gradient(135deg, var(--danger), #962f2f);
+    box-shadow: 0 6px 20px rgba(185,64,64,0.3);
 }

@@ -8,8 +8,8 @@
 <body>
 <h2>Bill History</h2>
 
-<div class="container">
-    <table class="bills-table">
+<div class="table-box">
+    <table>
         <thead>
         <tr>
             <th>Bill No</th>
@@ -34,22 +34,17 @@
             <td><%= bill.getGeneratedDate() != null
                     ? bill.getGeneratedDate().toString().substring(0,16)
                     : (bill.getBillDate() != null ? bill.getBillDate().toString().substring(0,16) : "") %></td>
-            <td>
-                <a href="bill?action=view&id=<%= bill.getBillId() %>"
-                   style="color:#1976d2;margin-right:8px;">View</a>
+            <td class="action-cell">
+                <a href="bill?action=view&id=<%= bill.getBillId() %>" class="link-view">View</a>
                 <form action="bill" method="post" style="display:inline;">
                     <input type="hidden" name="action"  value="download">
                     <input type="hidden" name="bill_no" value="<%= bill.getBillNo() %>">
-                    <input type="submit" value="Download"
-                           class="btn btn-sm btn-primary"
-                           style="padding:4px 10px;background:#1976d2;color:#fff;border:none;
-                                  border-radius:6px;cursor:pointer;font-size:13px;">
+                    <input type="submit" value="Download" class="btn-download">
                 </form>
             </td>
         </tr>
         <%      }
-            } else {
-        %>
+        } else { %>
         <tr>
             <td colspan="6" class="no-data">No bills found</td>
         </tr>
@@ -57,12 +52,12 @@
         </tbody>
     </table>
 
-    <div class="actions" style="display:flex;gap:10px;margin-top:20px;justify-content:center;">
+    <div class="button-group">
         <a href="bill" style="text-decoration:none;">
-            <input type="button" value="Generate New Bill" class="btn btn-primary">
+            <input type="button" value="Generate New Bill">
         </a>
         <a href="dashboard.jsp" style="text-decoration:none;">
-            <input type="button" value="Back to Dashboard" class="btn btn-secondary">
+            <input type="button" value="Back to Dashboard">
         </a>
     </div>
 </div>

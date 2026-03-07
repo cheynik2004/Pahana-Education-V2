@@ -10,7 +10,7 @@
 <html>
 <head>
     <title>Generate Bill</title>
-    <link rel="stylesheet" type="text/css" href="CSS/bill.css">
+    <link rel="stylesheet" type="text/css" href="CSS/generateBill.css">
     <link rel="stylesheet" type="text/css" href="CSS/validation.css">
     <script>
         function showToast(message, isError = false) {
@@ -89,28 +89,22 @@
 
 <h2>Generate Bill</h2>
 
-<!-- Customer Search (bookshop feature) -->
-<div class="form-box" style="padding:20px 30px;">
-    <h3 style="margin-top:0;color:#333;">Customer Search</h3>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label style="min-width:160px;">Account No or ACC-XXXX:</label>
-        <input type="text" id="accountSearch" placeholder="e.g. 1 or ACC-0001"
-               style="width:220px;padding:10px;border:1px solid #bbb;border-radius:8px;font-size:15px;">
-        <input type="button" value="Search Customer" onclick="searchCustomer()"
-               style="padding:10px 16px;border:none;border-radius:8px;background:#1976d2;color:#fff;cursor:pointer;font-size:14px;">
+<div class="search-box">
+    <h3 class="section-title">Customer Search</h3>
+    <div class="search-row">
+        <label>Account No or ACC-XXXX:</label>
+        <input type="text" id="accountSearch" placeholder="e.g. 1 or ACC-0001">
+        <input type="button" value="Search Customer" onclick="searchCustomer()">
     </div>
 
-    <div id="customerInfo" style="display:none;margin-top:14px;padding:12px 16px;
-         background:#e8f5e9;border:1px solid #a5d6a7;border-radius:8px;">
-        <span style="color:#2e7d32;font-weight:bold;">✓ Customer Found</span><br>
-        <div id="customerDetails" style="margin-top:8px;line-height:1.8;color:#333;"></div>
+    <div id="customerInfo" class="customer-found" style="display:none;">
+        <span class="found-badge">✓ Customer Found</span>
+        <div id="customerDetails" class="customer-details"></div>
     </div>
 
-    <!-- Also allow direct drop-down selection -->
-    <div style="margin-top:14px;">
+    <div class="select-row">
         <label>Or select from list:</label>
-        <select id="customerSelect" onchange="preselectCustomer(this.value)"
-                style="padding:8px 12px;border:1px solid #bbb;border-radius:8px;font-size:14px;margin-left:8px;">
+        <select id="customerSelect" onchange="preselectCustomer(this.value)">
             <option value="">-- select --</option>
             <% for (Customer c : customers) { %>
             <option value="<%= c.getAccountNo() %>"><%= c.getAccountNo() %> – <%= c.getName() %> (<%= c.getAccountNumber() != null ? c.getAccountNumber() : "" %>)</option>
@@ -119,17 +113,16 @@
     </div>
 </div>
 
-<!-- Bill Form -->
 <form action="bill" method="post" onsubmit="return validateForm()">
     <input type="hidden" id="selectedCustomerId" name="customerId" value="">
     <input type="hidden" id="selectedAccountNo"  name="account_no"  value="">
 
-    <hr>
-    <h3 style="text-align:center;color:#333;">Select Books &amp; Quantities</h3>
+    <div class="books-section">
+        <h3 class="section-title centered">Select Books &amp; Quantities</h3>
 
-    <div class="inline-tables">
-        <div style="width:100%;max-width:800px;">
-            <table border="1">
+        <div class="table-wrapper">
+            <table>
+                <thead>
                 <tr>
                     <th>Book Name</th>
                     <th>Description</th>
@@ -137,10 +130,12 @@
                     <th>Quantity</th>
                     <th>Line Total</th>
                 </tr>
+                </thead>
+                <tbody>
                 <% for (Book book : books) { %>
                 <tr>
                     <td><%= book.getName() %></td>
-                    <td style="font-size:13px;color:#666;"><%= book.getDescription() != null ? book.getDescription() : "" %></td>
+                    <td class="desc-cell"><%= book.getDescription() != null ? book.getDescription() : "" %></td>
                     <td>Rs. <%= String.format("%.2f", book.getPrice()) %></td>
                     <td>
                         <input type="number"
@@ -149,48 +144,50 @@
                                data-bookid="<%= book.getId() %>"
                                value="0" min="0" max="999"
                                oninput="updateTotal()"
-                               style="width:80px;padding:6px;border:1px solid #bbb;border-radius:6px;">
+                               class="qty-input">
                     </td>
                     <td id="line_<%= book.getId() %>">Rs. 0.00</td>
                 </tr>
                 <% } %>
-                <tr style="font-weight:bold;background:#e8f0fe;">
-                    <td colspan="4" style="text-align:right;padding:10px;">Grand Total:</td>
+                </tbody>
+                <tfoot>
+                <tr class="grand-total-row">
+                    <td colspan="4" class="grand-total-label">Grand Total:</td>
                     <td id="grandTotal">Rs. 0.00</td>
                 </tr>
+                </tfoot>
             </table>
         </div>
     </div>
 
-    <div style="text-align:center;margin:20px;">
-        <input type="submit" value="Generate Bill"
-               style="padding:12px 28px;background:#1976d2;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;">
-        <a href="dashboard.jsp" style="text-decoration:none;margin-left:12px;">
-            <input type="button" value="Back">
+    <div class="form-actions">
+        <input type="submit" value="Generate Bill" class="btn-generate">
+        <a href="dashboard.jsp" style="text-decoration:none;">
+            <input type="button" value="Back" class="btn-back">
         </a>
     </div>
 </form>
 
 <script>
-function preselectCustomer(accountNoVal) {
-    if (!accountNoVal) return;
-    fetch("bill?action=searchCustomer&account_no=" + encodeURIComponent(accountNoVal))
-        .then(r => r.json())
-        .then(data => {
-            if (data.success) {
-                const c = data.customer;
-                document.getElementById("customerInfo").style.display = "block";
-                document.getElementById("customerDetails").innerHTML =
-                    "<b>Account No:</b> " + c.accountNo + "&nbsp;&nbsp;" +
-                    "<b>Account #:</b> " + c.accountNumber + "<br>" +
-                    "<b>Name:</b> " + c.name + "&nbsp;&nbsp;" +
-                    "<b>Telephone:</b> " + c.telephone;
-                document.getElementById("selectedCustomerId").value = c.id;
-                document.getElementById("selectedAccountNo").value  = c.accountNo;
-                document.getElementById("accountSearch").value = c.accountNumber || c.accountNo;
-            }
-        });
-}
+    function preselectCustomer(accountNoVal) {
+        if (!accountNoVal) return;
+        fetch("bill?action=searchCustomer&account_no=" + encodeURIComponent(accountNoVal))
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    const c = data.customer;
+                    document.getElementById("customerInfo").style.display = "block";
+                    document.getElementById("customerDetails").innerHTML =
+                        "<b>Account No:</b> " + c.accountNo + "&nbsp;&nbsp;" +
+                        "<b>Account #:</b> " + c.accountNumber + "<br>" +
+                        "<b>Name:</b> " + c.name + "&nbsp;&nbsp;" +
+                        "<b>Telephone:</b> " + c.telephone;
+                    document.getElementById("selectedCustomerId").value = c.id;
+                    document.getElementById("selectedAccountNo").value  = c.accountNo;
+                    document.getElementById("accountSearch").value = c.accountNumber || c.accountNo;
+                }
+            });
+    }
 </script>
 </body>
 </html>

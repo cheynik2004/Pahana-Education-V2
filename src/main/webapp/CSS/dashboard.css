@@ -1,20 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 :root {
-    --forest:   #1a3a2e;
-    --forest-mid: #2d5a45;
+    --forest:       #1a3a2e;
+    --forest-mid:   #2d5a45;
     --forest-light: #3d7a5e;
-    --cream:    #faf6ee;
-    --cream-mid: #f0e9d8;
-    --gold:     #c9a84c;
-    --gold-light: #e2c47a;
-    --text-dark: #1a1a14;
-    --text-mid:  #3e3d32;
-    --text-soft: #7a7a6a;
-    --white:     #ffffff;
-    --shadow-sm: 0 2px 8px rgba(26,58,46,0.10);
-    --shadow-md: 0 4px 20px rgba(26,58,46,0.14);
-    --radius:    10px;
+    --cream:        #faf6ee;
+    --cream-mid:    #f0e9d8;
+    --gold:         #c9a84c;
+    --gold-light:   #e2c47a;
+    --danger:       #b94040;
+    --text-dark:    #1a1a14;
+    --text-mid:     #3e3d32;
+    --white:        #ffffff;
+    --shadow-sm:    0 2px 8px rgba(26,58,46,0.10);
+    --shadow-md:    0 4px 20px rgba(26,58,46,0.14);
+    --radius:       14px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -24,59 +24,121 @@ body {
     background: var(--cream);
     margin: 0;
     padding: 0;
-    color: var(--text-dark);
     min-height: 100vh;
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
+    background-image:
             radial-gradient(ellipse at 10% 20%, rgba(45,90,69,0.08) 0%, transparent 60%),
             radial-gradient(ellipse at 90% 80%, rgba(201,168,76,0.06) 0%, transparent 55%);
-    pointer-events: none;
-    z-index: 0;
 }
 
 h2 {
-    margin-top: 30px;
+    margin: 48px 0 10px;
     color: var(--forest);
     text-align: center;
     justify-content: center;
     font-family: 'DM Serif Display', serif;
-    font-size: 1.9rem;
+    font-size: 2rem;
     font-weight: 400;
     letter-spacing: 0.01em;
 }
 
+h2::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* ── Dashboard Nav Grid ── */
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 780px;
+    margin: 48px auto 60px;
+    padding: 0 24px;
+}
+
+.nav-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--forest);
+    background: var(--white);
+    border: 1.5px solid var(--cream-mid);
+    border-radius: var(--radius);
+    padding: 30px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.28s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--forest-light));
+    transform: scaleX(0);
+    transition: transform 0.28s ease;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.nav-card:hover {
+    background: var(--forest);
+    color: var(--cream);
+    border-color: var(--forest);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.nav-card:hover::after {
+    transform: scaleX(1);
+}
+
+.nav-icon {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.nav-card--logout {
+    color: var(--danger);
+    border-color: rgba(185,64,64,0.2);
+}
+
+.nav-card--logout:hover {
+    background: var(--danger);
+    color: var(--white);
+    border-color: var(--danger);
+}
+
+/* ── Shared form/table styles (used on generate bill dashboard variant) ── */
 .form-box {
     background: var(--white);
-    padding-top: 16px;
-    padding-bottom: 16px;
-    padding-left: 340px;
+    padding: 20px 28px;
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
     border: 1px solid var(--cream-mid);
-    width: 2000px;
-    margin: 40px auto 10px auto;
-    display: inline-block;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: nowrap;
+    margin: 20px auto;
     position: relative;
-    z-index: 1;
+    overflow: hidden;
 }
 
 .form-box::before {
     content: '';
     position: absolute;
-    top: 0; left: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(to bottom, var(--gold), var(--forest-light));
-    border-radius: var(--radius) 0 0 var(--radius);
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--forest-light), var(--gold));
 }
 
 label {
@@ -94,7 +156,7 @@ input[type="number"], select {
     width: 140px;
     padding: 9px 12px;
     border: 1.5px solid var(--cream-mid);
-    border-radius: var(--radius);
+    border-radius: 10px;
     font-size: 14px;
     background: var(--cream);
     color: var(--text-dark);
@@ -139,8 +201,6 @@ input[type="submit"]:hover, input[type="button"]:hover {
     display: flex;
     gap: 40px;
     justify-content: center;
-    position: relative;
-    z-index: 1;
 }
 
 .inline-tables > div {
@@ -172,15 +232,11 @@ th {
     text-transform: uppercase;
     font-size: 0.78rem;
     letter-spacing: 0.06em;
+    border: none;
 }
 
-tr:nth-child(even) td {
-    background: var(--cream);
-}
-
-tr:hover td {
-    background: rgba(45,90,69,0.05);
-}
+tr:nth-child(even) td { background: var(--cream); }
+tr:hover td { background: rgba(45,90,69,0.05); }
 
 form input[type="number"],
 form select {

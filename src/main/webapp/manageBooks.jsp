@@ -69,6 +69,7 @@
 <h3 class="table-title">Existing Books</h3>
 <div class="table-container">
     <table>
+        <thead>
         <tr>
             <th>ID</th>
             <th>Name</th>
@@ -76,6 +77,8 @@
             <th>Price (Rs.)</th>
             <th>Action</th>
         </tr>
+        </thead>
+        <tbody>
         <%
             List<Book> books = (List<Book>) request.getAttribute("books");
             if (books != null) {
@@ -87,7 +90,7 @@
             <td><%= book.getDescription() != null ? book.getDescription() : "" %></td>
             <td><%= String.format("%.2f", book.getPrice()) %></td>
             <td>
-                <a href="book?action=edit&id=<%= book.getId() %>" style="color:#1976d2;">Edit</a>
+                <a href="book?action=edit&id=<%= book.getId() %>" class="edit-link">Edit</a>
                 &nbsp;|&nbsp;
                 <form action="book" method="post" style="display:inline;">
                     <input type="hidden" name="action" value="delete">
@@ -98,8 +101,9 @@
             </td>
         </tr>
         <%      }
-            }
+        }
         %>
+        </tbody>
     </table>
 </div>
 
